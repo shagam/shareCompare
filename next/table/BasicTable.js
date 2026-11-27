@@ -1010,7 +1010,7 @@ const {chartSymbol, setChartSymbol,
         <button type="submit" style={{backgroundColor:'rgba(85,255,227,0.27)',whiteSpace:'nowrap',height:'27px'}}>Add ({rows.length})</button>
       </form>
 
-      <div style={{display:'flex',alignItems:'center',gap:'4px'}}> 
+      <div style={{display:'flex',alignItems:'center', gap:'4px', margin: '4px'}}> 
         <input type="checkbox" checked={columnHideFlag} onChange={columnHideFlagChange} title="select which columns are visible and which are hidden" />
         <span>column_select</span>
       </div>
@@ -1019,7 +1019,7 @@ const {chartSymbol, setChartSymbol,
         columns_default
       </button>
 
-      <GlobalFilter className="stock_button_class" filter={globalFilter} setFilter={setGlobalFilter} name="Search/Filter" isMobile={isMobile}/>
+      &nbsp; <GlobalFilter className="stock_button_class" filter={globalFilter} setFilter={setGlobalFilter} name="Search/Filter" isMobile={isMobile}/>
     </div>
 
     {columnHideFlag && 
