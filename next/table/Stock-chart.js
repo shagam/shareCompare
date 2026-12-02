@@ -447,7 +447,7 @@ const StockChart = (props) => {
   return (
     <div style = {{border: '2px solid blue', background: '#f0f0e0', marginTop: '7px', 'minWidth': '130%'}} >
       <div style={{display: 'flex'}}>
-          <input type="checkbox" checked={chartFlag}  onChange={ chartFlagChange} /> Chart    &nbsp; &nbsp;
+          &nbsp; <input type="checkbox" checked={chartFlag}  onChange={ chartFlagChange} /> Chart    &nbsp; &nbsp;
       </div>
 
       {chartFlag && <div>
@@ -457,7 +457,7 @@ const StockChart = (props) => {
         <div style={{display:'flex'}} > EndDate:&nbsp;&nbsp; <DatePicker style={{ margin: '0px', size:"lg"}} 
               dateFormat="yyyy-LLL-dd" selected={endDate} onChange={(date) => setEndDate(date)} />  </div>
 
-        <div style={{display: 'flex'}}>
+        <div style={{display: 'flex'}}>   &nbsp; 
           <div style={{display: 'flex',}}> <input type="radio" name="mon" value='1' id='1' checked={months==='1'} onChange={onOptionChange}/>mon</div> &nbsp;&nbsp;      
           <div style={{display: 'flex',}}><input type="radio" name="mon" value='3' id='3' checked={months==='3'} onChange={onOptionChange}/> 3_mon</div>&nbsp;&nbsp; 
           <div style={{display: 'flex',}}><input   type="radio" name="mon" value='6' id='6' checked={months==='6'} onChange={onOptionChange}/>6_mon</div>&nbsp;&nbsp; 
@@ -465,7 +465,7 @@ const StockChart = (props) => {
           <div style={{display: 'flex',}}><input type="radio" name="mon" value='12' id='12' checked={months==='12'} onChange={onOptionChange}/>1_Year</div>&nbsp;&nbsp; 
         </div>
 
-        <div style={{display: 'flex'}}>
+        <div style={{display: 'flex'}}>   &nbsp; 
              {/* some drop recovery ranges  month 0-11 */}
           <div style={{display: 'flex',}}><input type="radio" name="mon" value='24' id='24' checked={months==='24'} onChange={onOptionChange}/>2_year </div>&nbsp;&nbsp; 
           <div style={{display: 'flex',}}><input type="radio" name="mon" value='60' id='60' checked={months==='60'} onChange={onOptionChange}/> 5_year </div>&nbsp;&nbsp; 
@@ -474,14 +474,14 @@ const StockChart = (props) => {
         </div>
   
         {/* Buttonf second */}
-        <div style={{display:'flex'}}>
+        <div style={{display:'flex'}}>   &nbsp; 
           <div style={{display:'flex'}}> <input type="checkbox" checked={multi}  onChange={() => setMulti (! multi)} />  multi </div>
           <div style={{display:'flex'}}> &nbsp;&nbsp;&nbsp; <input style={{display:'flex'}} type="checkbox" checked={logarithmic}  onChange={() => setLogarithmic (! logarithmic)} />  Logarithemic &nbsp;</div>
           {gainChart.length > 1 && <div>  <input type="checkbox" checked={scaleFlag}  onChange={() => setScaleFlag (! scaleFlag)} />scale </div>}  &nbsp; 
           <div style={{display:'flex'}}><input type="checkbox" checked={static_}  onChange={() => setStatic (! static_)} />frozen  </div> &nbsp;&nbsp;
         </div>
 
-        <div style={{display:'flex'}}>
+        <div style={{display:'flex'}}>   &nbsp; 
           <div style={{display:'flex'}}><input type="checkbox" checked={totalGain}  onChange={() => setTotalGain (! totalGain)} />totalGain </div>&nbsp;&nbsp;
           <div style={{display:'flex'}}><input  type="checkbox" checked={showRanges}  onChange={() => setShowRanges (! showRanges)} />ranges </div> &nbsp;
           {/* <button onClick={() => adjustStart()    }> adjustStart</button>&nbsp; */}

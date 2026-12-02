@@ -29,7 +29,7 @@ function ErrorList (props) {
   
         <div  >   
             <div style={{display: 'flex'}}>
-                <div style={{color: 'red'}} ><input type="checkbox" checked={visible} onChange={() => {setVisible (!visible)}} /> errors ({props.errorList.length}) </div>
+                &nbsp; <div style={{color: 'red'}} ><input type="checkbox" checked={visible} onChange={() => {setVisible (!visible)}} /> errors ({props.errorList.length}) </div>
                  &nbsp; &nbsp; <button type="button" onClick={()=>clear()}>Clear </button> 
             </div>
 
