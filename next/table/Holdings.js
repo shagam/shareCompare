@@ -310,7 +310,9 @@ function Holdings (props) {
       return array.map((item) => <li key={item.sym}>{JSON.stringify(item)}</li>);  
   }
 
-  const ROW_SPACING = {padding: '1px', margin: '1px'}
+   const ROW_SPACING = {padding: "0px 2px 0px 2px", margin: '0px'}
+    //** top, right, bottom, left*/
+
   const hieght = fullList ? {maxHeight: '60vh'} : {maxHeight: '30vh'} ;
 
 
@@ -371,10 +373,10 @@ function Holdings (props) {
 
 
       {/* ====== Display filtered held list */} 
-      {Object.keys(heldMasterObj).length > 0 && <div  style={{...hieght, overflowY: 'scroll', }}>
+      {Object.keys(heldMasterObj).length > 0 && <div>
         {/* 1. OUTER: does the scrolling, stays left */}
         <div style={{
-          maxHeight: '400px',
+          maxHeight: '300px',
           overflowY: 'auto',
           overflowX: 'auto',
           display: 'flex',
@@ -414,29 +416,29 @@ function Holdings (props) {
                 </tr>
               </thead>
 
-              <tbody>
-                {Object.keys(heldMasterObj).map((s, s1) => {
-                  return (
-                    <tr key={s1}>
-                      <td style={{ padding: '2px 6px', textAlign: 'left', whiteSpace: 'nowrap' }}>{s1}</td>
-                      <td style={{ padding: '2px 6px', textAlign: 'left', whiteSpace: 'nowrap' }}>{s}</td>
-                      {etfArr.map((k, n) => {
-                        return (
-                          <td key={n} style={{
-                            padding: '2px 14px',
-                            textAlign: 'right',
-                            whiteSpace: 'nowrap',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}>
-                            {heldMasterObj[s][k]}
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+           <tbody>
+              {Object.keys(heldMasterObj).map((s, s1) => {
+                return (
+                  <tr key={s1} style={{ lineHeight: 1.1 }}>
+                    <td style={{ padding: '0 6px', textAlign: 'left', whiteSpace: 'nowrap' }}>{s1}</td>
+                    <td style={{ padding: '0 6px', textAlign: 'left', whiteSpace: 'nowrap' }}>{s}</td>
+                    {etfArr.map((k, n) => {
+                      return (
+                        <td key={n} style={{
+                          padding: '2px 14px',
+                          textAlign: 'right',
+                          whiteSpace: 'nowrap',
+                          fontVariantNumeric: 'tabular-nums',
+                        }}>
+                          {heldMasterObj[s][k]}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
           </div>
         </div>
       </div> }
