@@ -306,7 +306,8 @@ function DropsCount (props) {
     const [bigRisesPerYear, setBigRisesPerYear] = useState();
 
     const [rawArrayLength, setRawArrayLength] = useState()
-
+    
+    const [frozen, setFrozen] = useState(true);
 
     var bigDropCount_ = 0;
     var bigRiseCount_ = 0;
@@ -361,10 +362,11 @@ function DropsCount (props) {
 
         {pageHeader (symbol, 'dropsCount', 'Count drops and rises per period', err, 'https://youtube.com/shorts/UOtcApd5XOY' )}
 
-        {props.eliHome && <div style={{display:'flex'}}>
+        {eliHome && <div style={{display:'flex'}}>
             {/* <ComboBoxSelect serv={searchMode} nameList={['range','threshold',]} setSelect={setSearchMode} title='' options={[false, true]} defaultValue={true}/> &nbsp; &nbsp;  &nbsp; */}
-            <input  type="checkbox" checked={log}  onChange={()=>setLog(! log)} />&nbsp;log  &nbsp; &nbsp; 
-            <input  type="checkbox" checked={logExtra}  onChange={()=>setLogExtra(! logExtra)} />&nbsp;logExtra  
+            {eliHome && <input  type="checkbox" checked={log}  onChange={()=>setLog(! log)} />}&nbsp;log  &nbsp; &nbsp; 
+            {eliHome && <input  type="checkbox" checked={logExtra}  onChange={()=>setLogExtra(! logExtra)} />}&nbsp;logExtra   &nbsp; &nbsp; 
+            {<div style={{display:'flex'}}><input type="checkbox" checked={frozen}  onChange={() => setFrozen (! frozen)} />frozen  </div> }&nbsp;&nbsp;
         </div>} 
 
 
@@ -413,7 +415,7 @@ function DropsCount (props) {
              xaxis: {title: {text: 'date'}},
              yaxis: {title: {text: 'price'}}
             }} 
-            config={{staticPlot: isMobile, 'modeBarButtonsToRemove': []}}  />}
+            config={{staticPlot: frozen, 'modeBarButtonsToRemove': []}}  />}
 
         {<div>       
         {dropsArray.length > 0 && 

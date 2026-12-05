@@ -42,7 +42,7 @@ function MovingAverage (props) {
     const startMon = startDate.getMonth();
     const startDay = startDate.getDate();
     
-
+    const [frozen, setFrozen] = useState(true);
 
     useEffect (() => { 
         setPLotData()
@@ -130,8 +130,8 @@ function MovingAverage (props) {
             {pageHeader (symbol, 'movingAverage', '', err, 'https://youtube.com/shorts/h2sE1njL4iw' )}
 
             <div> &nbsp;</div>
-            <div style={{color: 'red'}}>{err}</div>
-
+            {/* <div style={{color: 'red'}}>{err}</div> */}
+            <div style={{display:'flex'}}>&nbsp; <input type="checkbox" checked={frozen}  onChange={() => setFrozen (! frozen)} />frozen  </div> &nbsp;&nbsp;
             <GetInt init={average_long_length} callBack={setAverage_long_length} title='average-long-length' type='Number' pattern="[0-9]+" width = '15%'/>   
             <GetInt init={average_short_length} callBack={setAverage_short_length} title='average-short-length' type='Number' pattern="[0-9]+" width = '15%'/> 
             <div> &nbsp;</div>
@@ -140,7 +140,7 @@ function MovingAverage (props) {
             <div><button style={{background: 'aqua'}} type="button" onClick={()=>calc()}>  calc-chart   </button> </div>
 
             {plotData && <Plot  data={plotData} layout={{ width: 550, height: 400, title: 'moving-average',
-                xaxis: {title: {text: 'date'}}, yaxis: {title: {text: 'price'}}}} config={{staticPlot: isMobile, 'modeBarButtonsToRemove': []}}  />}
+                xaxis: {title: {text: 'date'}}, yaxis: {title: {text: 'price'}}}} config={{staticPlot: frozen, 'modeBarButtonsToRemove': []}}  />}
         </div>
     )
 }

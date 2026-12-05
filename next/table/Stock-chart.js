@@ -33,7 +33,7 @@ const StockChart = (props) => {
   const [chartFlag, setChartFlag] = useState(first); // hide / show page
   const [multi, setMulti] = useState(true);
   const [showRanges, setShowRanges] = useState(false);
-  const [static_, setStatic] = useState(true /*props.isMobile*/);
+  const [frozen, setFrozen] = useState(true /*props.isMobile*/);
 
   const [logarithmic, setLogarithmic] = useState(false);
   const [scaleFlag, setScaleFlag] = useState(! props.gainMap['bubbleLine']);
@@ -478,7 +478,7 @@ const StockChart = (props) => {
           <div style={{display:'flex'}}> <input type="checkbox" checked={multi}  onChange={() => setMulti (! multi)} />  multi </div>
           <div style={{display:'flex'}}> &nbsp;&nbsp;&nbsp; <input style={{display:'flex'}} type="checkbox" checked={logarithmic}  onChange={() => setLogarithmic (! logarithmic)} />  Logarithemic &nbsp;</div>
           {gainChart.length > 1 && <div>  <input type="checkbox" checked={scaleFlag}  onChange={() => setScaleFlag (! scaleFlag)} />scale </div>}  &nbsp; 
-          <div style={{display:'flex'}}><input type="checkbox" checked={static_}  onChange={() => setStatic (! static_)} />frozen  </div> &nbsp;&nbsp;
+          <div style={{display:'flex'}}><input type="checkbox" checked={frozen}  onChange={() => setFrozen (! frozen)} />frozen  </div> &nbsp;&nbsp;
         </div>
 
         <div style={{display:'flex'}}>   &nbsp; 
@@ -509,17 +509,11 @@ const StockChart = (props) => {
         {/* yaxis={'title': 'x-axis','fixedrange':True, 'autorange': false},
        yaxis={'title': 'y-axis','fixedrange':True}) */}
        <div>&nbsp; </div>
-          {(props.isMobile || static_) && <Plot  data={gainChart} 
-            layout={{ width: 500, height: 350, title: title, staticPlot: true, yaxis: {fixedrange: false},
+          <Plot  data={gainChart} 
+            layout={{ width: 500, height: 350, title: title, yaxis: {fixedrange: false},
              margin: { l: 35, r: 10, t: 35, b: 35, pad: 0 },  }}
-             config={{staticPlot: true, 'modeBarButtonsToRemove': ['zoom','zoomOut','zoomIn','pan']}} />}
-
-          {! (props.isMobile || static_) && <Plot  data={gainChart} 
-            layout={{ width: 500, height: 500, title: title, yaxis: {autorange: true, }, xaxis:{tickformat: '%Y-%b-%d'},
-            margin: { l: 35, r: 10, t: 35, b: 35, pad: 0 }, }}
-             config={{'modeBarButtonsToRemove': []}} />}
+             config={{staticPlot: frozen, 'modeBarButtonsToRemove': ['zoom','zoomOut','zoomIn','pan']}} />
         </div>
-
       </div>}
     </div>
   );
