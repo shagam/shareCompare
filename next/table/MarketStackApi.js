@@ -27,7 +27,7 @@ export const MarketstackApi = (props) => {
   const [stockChartYValues, setStockChartYValues] = useState ([]);
   const [title, setTitle] = useState()
   const [gainChart, setGainChart] = useState()
-
+  const [frozen, setFrozen] = useState(true);
   
 
   const getData = (sym) => {
@@ -169,6 +169,8 @@ export const MarketstackApi = (props) => {
               onChange={displayFlagChange}
             /> marketStack
       </div>
+      <div style={{display:'flex'}}><input type="checkbox" checked={frozen}  onChange={() => setFrozen (! frozen)} />&nbsp;frozen  </div> &nbsp;&nbsp;
+
       {displayFlag && <div>
        <div style={{display:'flex'}} >
           <button type="button" onClick={()=>getData(props.symbol)}>marketStackInfo </button>

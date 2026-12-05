@@ -44,7 +44,7 @@ const Simulate = (props) => {
     const [tradeFlag, setTradeFlag] = useState (true);
     const [optimizeBubble, setOptimizeBubble] = useState (props.gainMap.bubbleLine ? true : false);
     const [optimizeWeekGain, setOptimizeWeekthGain] = useState (props.monthGainData.monthGainArray ? true : false);
-
+    const [frozen, setFrozen] = useState(true);
     const [logTrade, setLogTrade] = useState (false);
     const [logOptimize, setLogOptimize] = useState (false);
 
@@ -942,10 +942,15 @@ const Simulate = (props) => {
         }
     }
 
-    const ROW_SPACING = {padding: "0px 5px 0px 8px", margin: '0px'}
+    // const ROW_SPACING = {padding: "0px 5px 0px 8px", margin: '0px'}
     //** top, right, bottom, left*/
 
- 
+    const ROW_SPACING = {
+    padding: '1px 4px',
+    lineHeight: 1,
+    whiteSpace: 'nowrap',
+    };
+
     return (
         <div>
              {pageHeader (props.symbol, 'Simulate-trade', 'Simulate optimized trade according to distance from bubbleLine ',
@@ -965,7 +970,8 @@ const Simulate = (props) => {
                 &nbsp; {eliHome && <div><input  type="checkbox" checked={log}  onChange={() => setLog (! log)} />&nbsp;log &nbsp;</div>}
                 <input  type="checkbox" checked={tradeFlag}  onChange={() => setTradeFlag (! tradeFlag)} />&nbsp;tradeFlag &nbsp;
                 {eliHome && <div> <input type="checkbox" checked={logFull} onChange={() => setLogFull (! logFull)} />&nbsp;log-full </div>} &nbsp; &nbsp;
-                <div> <input type="checkbox" checked={portionShow} onChange={() => setPortionShow (! portionShow)} />&nbsp;show-portion&nbsp; </div>
+                <div> <input type="checkbox" checked={portionShow} onChange={() => setPortionShow (! portionShow)} />&nbsp;show-portion&nbsp; </div> &nbsp;
+                <div style={{display:'flex'}}><input type="checkbox" checked={frozen}  onChange={() => setFrozen (! frozen)} />&nbsp;frozen  </div> &nbsp;&nbsp;
        
                 <div style={{display:'flex'}}>
                     {/* <div style={{color:'magenta'}}> Optimize: &nbsp;   </div>  */}
@@ -1008,8 +1014,8 @@ const Simulate = (props) => {
                 {/* <hr/> */}
                 {props.gainMap.bubbleLine && <div><input  type="checkbox" checked={chartShow}  onChange={() => setChartShow (! chartShow)} /> &nbsp; Show-chart&nbsp;</div>}
                 <div>&nbsp;</div>
-                {chartShow && optimizeBubble && <Plot  data={chartData} layout={{ width: 650, height: 500, title: title, staticPlot: true,
-                    xaxis: {title: {text: 'price / bubblePrice'}}, yaxis: {title: {text: 'stock portion'}}}} config={{staticPlot: true, 'modeBarButtonsToRemove': []}}  />}
+                {chartShow && optimizeBubble && <Plot  data={chartData} layout={{ width: 650, height: 500, title: title,
+                    xaxis: {title: {text: 'price / bubblePrice'}}, yaxis: {title: {text: 'stock portion'}}}} config={{staticPlot: frozen, 'modeBarButtonsToRemove': []}}  />}
             </div>
 
             <hr style={{ border: '3px solid #000000'}}/> 
@@ -1070,8 +1076,8 @@ const Simulate = (props) => {
             {logRecordsKeys.length > 0 && <div> <input type="checkbox" checked={tradeChartShow} onChange={() => setTradeChartShow (! tradeChartShow)} />&nbsp;trade_chart&nbsp;&nbsp; </div>}
 
             {log && logTradeChartData.length > 0 && console.log (logTradeChartData)}
-            {logTradeChartData.length > 0 && logRecordsKeys.length > 0 && tradeChartShow && <Plot  data={logTradeChartData } layout={{ width: 650, height: 400, title: title, staticPlot: true,
-                    xaxis: {title: {text: 'date'}}, yaxis: {title: {text: 'gain vs portion * 5'}}}} config={{staticPlot: isMobile, 'modeBarButtonsToRemove': []}}  />}
+            {logTradeChartData.length > 0 && logRecordsKeys.length > 0 && tradeChartShow && <Plot  data={logTradeChartData } layout={{ width: 650, height: 400, title: title,
+                    xaxis: {title: {text: 'date'}}, yaxis: {title: {text: 'gain vs portion * 5'}}}} config={{staticPlot: frozen, 'modeBarButtonsToRemove': []}}  />}
 
             {/* Simulation results */}
 
@@ -1126,20 +1132,19 @@ const Simulate = (props) => {
                         </tr>
                     </thead>
                     <tbody>
-                        {logRecordsKeys.map((s, s1) =>{
-                            return (
-                            <tr key={s1}>
-                                <td style={{padding: '1px', margin: '1px'}}>{s1}</td>
-                                {Object.keys(logRecords[s]).map((a,a1) => {
-                                    return (
-                                        <td key={a1} style={ROW_SPACING} >{logRecords[s][a]}</td>
-                                    )
-                                })}
+                        {logRecordsKeys.map((s, s1) => {
+                        return (
+                            <tr key={s1} style={{ lineHeight: 1 }}>
+                            <td style={{ padding: '0 4px', lineHeight: 1 }}>{s1}</td>
+                            {Object.keys(logRecords[s]).map((a, a1) => {
+                                return (
+                                <td key={a1} style={ROW_SPACING}>{logRecords[s][a]}</td>
+                                )
+                            })}
                             </tr>
-                            )
+                        )
                         })}
                     </tbody>
-
                 </table>
             </div> }
 
