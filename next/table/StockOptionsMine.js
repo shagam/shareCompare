@@ -60,7 +60,13 @@ function useStockOptionsMine () {
         }
 
     //  top, right, bottom, left 
-    const ROW_SPACING = {padding: "0px 7px 0px 7px", margin: 0}
+    // const ROW_SPACING = {padding: "0px 7px 0px 7px", margin: 0}
+    const ROW_SPACING = {
+    padding: '2px 4px',
+    lineHeight: 1,
+    whiteSpace: 'nowrap',
+    };
+
     return (
         <div>
             {selectedSymbol != null && <div style = {{display: 'flex'}}>
