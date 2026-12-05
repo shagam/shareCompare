@@ -946,7 +946,7 @@ const Simulate = (props) => {
     //** top, right, bottom, left*/
 
     const ROW_SPACING = {
-    padding: '1px 4px',
+    padding: '2px 4px',
     lineHeight: 1,
     whiteSpace: 'nowrap',
     };
