@@ -4,7 +4,8 @@ import React, { useEffect, useState, useMemo } from 'react';
 // 
 
 
-function useStockOptionsMine () {
+function useStockOptionsMine ( props) {
+    console.log("useStockOptionsMine props", props)
     const [optionArray, setOptionArray] = useState(() => {
         return JSON.parse(localStorage.getItem("optionsMine")) || {};
     });
@@ -59,6 +60,10 @@ function useStockOptionsMine () {
             return key.replace('_', '').replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
         }
 
+    function updatePriceYield(symbol, newPrice, newYield) {
+        // selectedSymbol
+        // props.optionQuote
+    }
     //  top, right, bottom, left 
     // const ROW_SPACING = {padding: "0px 7px 0px 7px", margin: 0}
     const ROW_SPACING = {
@@ -72,6 +77,7 @@ function useStockOptionsMine () {
             {selectedSymbol != null && <div style = {{display: 'flex'}}>
                 selected={selectedSymbol} &nbsp;
                 <button style={{background: 'aqua'}} type="button" onClick={()=> del(selectedSymbol)}>del-selected </button>   
+                <button style={{background: 'aqua'}} type="button" onClick={()=> del(selectedSymbol)}>update-price-yield </button>   
             </div>}  
 
             <table style={{ borderCollapse: 'collapse', width: '100%' }}>

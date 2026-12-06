@@ -1657,6 +1657,8 @@ const {
             </table>
           </div>}
 
+
+        {/* OptionsMine */}
         <hr style={{ border: '3px solid #000000'}}/>  
         <div style = {{display: 'flex'}}> <input type="checkbox" checked={optionsMineShow}  onChange={()=>setOptionsMineShow (! optionsMineShow)}  />&nbsp;options-mine &nbsp; &nbsp; </div>   
         {eliHome && optionsMineShow && <div>  
@@ -1664,7 +1666,7 @@ const {
             optionMineAdd </button> &nbsp; &nbsp; 
           <button style={{background: 'aqua'}} type="button" onClick={()=>optionsMine.clear()}>
             optionMineClear </button> &nbsp; &nbsp; 
-          {<div> <optionsMine.List/> </div>}
+          {<div> <optionsMine.List  optionQuote={optionQuote} premiumSelected={premiumSelected}/> </div>}
         </div>} 
 
 
