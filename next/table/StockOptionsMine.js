@@ -48,6 +48,12 @@ function useStockOptionsMine ( props) {
         localStorage.removeItem("optionsMine")
     }
 
+   function updatePriceYield(symbol, newPrice, newYield) {
+        // selectedSymbol
+        console.log (selectedSymbol, props.optionQuote)
+    }
+
+
     function List() {
         const rows = Object.values(optionArray);
         if (rows.length === 0) return <div>No options yet</div>;
@@ -60,10 +66,7 @@ function useStockOptionsMine ( props) {
             return key.replace('_', '').replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
         }
 
-    function updatePriceYield(symbol, newPrice, newYield) {
-        // selectedSymbol
-        // props.optionQuote
-    }
+ 
     //  top, right, bottom, left 
     // const ROW_SPACING = {padding: "0px 7px 0px 7px", margin: 0}
     const ROW_SPACING = {
