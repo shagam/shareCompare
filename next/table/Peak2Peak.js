@@ -302,7 +302,7 @@ const Peak2PeakGui = (props) => {
 
 
 //  setStartDate] =  useState(new Date(2007, 10, 1)); // 2007 dec 1  base 0
-  function swap_dates_2022_2026 () {
+  function swap_dates_2021_2026 () {
     setStartDate(new Date(2021, 11, 1)); // 2021 dec 1
     setEndDate(new Date(2026, 7, 1)); // 2026 aug 1
 
@@ -314,6 +314,20 @@ const Peak2PeakGui = (props) => {
     setBubbleLineRatio()
     delete gainMap.bubbleLine
   }
+
+ function swap_dates_2007_2021 () {
+    setStartDate(new Date(2007, 10, 1)); // 2008 dec 1
+    setEndDate(new Date(2021, 11, 1)); // 2021 dec 1
+
+    setHistogram({})
+    setHistogramLast({})
+    setResults();
+    setErr()
+    setBubbleLineFlag(false)
+    setBubbleLineRatio()
+    delete gainMap.bubbleLine
+  }
+
 
   function colorHighRatio (ratio) {
     if (ratio >= 0.93)
@@ -351,7 +365,8 @@ const Peak2PeakGui = (props) => {
             <div style={{ color: 'black'}}  > second_proximity_date:   </div>
             &nbsp; &nbsp;  <DatePicker style={{ margin: '0px'}} dateFormat="yyyy-LLL-dd" selected={endDate} onChange={(date) => setEndDate(date)} />
           </div>
-          {<button onClick={()=> swap_dates_2022_2026()}>2022 ... 2026</button>}
+          Bubble anchors: <button onClick={()=> swap_dates_2007_2021()}>2007 ... 2021</button>  &nbsp;
+          {<button onClick={()=> swap_dates_2021_2026()}>2021 ... 2026</button>}
 
           {/* Single peak and estimate yearly gaiin bubble override gain */}
           <hr style={{ border: '3px solid #000000'}}/> 
