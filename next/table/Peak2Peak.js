@@ -300,14 +300,31 @@ const Peak2PeakGui = (props) => {
     histogramBuild ()
   }
 
+
+//  setStartDate] =  useState(new Date(2007, 10, 1)); // 2007 dec 1  base 0
+  function swap_dates_2022_2026 () {
+    setStartDate(new Date(2021, 11, 1)); // 2021 dec 1
+    setEndDate(new Date(2026, 7, 1)); // 2026 aug 1
+
+    setHistogram({})
+    setHistogramLast({})
+    setResults();
+    setErr()
+    setBubbleLineFlag(false)
+    setBubbleLineRatio()
+    delete gainMap.bubbleLine
+  }
+
   function colorHighRatio (ratio) {
     if (ratio >= 0.93)
       return 'red'
     return 'black'
   }
 
-  const ROW_SPACING = {padding: '2px', margin: '2px'}
+  // const ROW_SPACING = {padding: '2px', margin: '2px'}
+  const ROW_SPACING = {padding: '2px 4px', lineHeight: 1, whiteSpace: 'nowrap',};
 
+ 
   return (
     <div >
         <div> 
@@ -320,21 +337,21 @@ const Peak2PeakGui = (props) => {
   
             {/* Choose dates for crashes 2001, 2008, 2022 */}
 
-            {admin && <div  style={{display:'flex' }}> 
+            {/* {admin && <div  style={{display:'flex' }}> 
               <div style={{ color: 'black'}}  >2001_proximity_date:   </div>
               &nbsp; <DatePicker style={{ margin: '0px'}} dateFormat="yyyy-LLL-dd" selected={d_2000_date} onChange={(date) => set_2000_date(date)} /> 
-           </div>}
+           </div>} */}
 
           <div  style={{display:'flex' }}> 
-            <div style={{ color: 'black'}}  >2008_proximity_date:   </div>
+            <div style={{ color: 'black'}}  >first_proximity_date:   </div>
             &nbsp; &nbsp;<DatePicker style={{ margin: '0px'}} dateFormat="yyyy-LLL-dd" selected={startDate} onChange={(date) => setStartDate(date)} /> 
           </div>
       
           <div  style={{display:'flex' }}> 
-            <div style={{ color: 'black'}}  > 2022_proximity_date:   </div>
+            <div style={{ color: 'black'}}  > second_proximity_date:   </div>
             &nbsp; &nbsp;  <DatePicker style={{ margin: '0px'}} dateFormat="yyyy-LLL-dd" selected={endDate} onChange={(date) => setEndDate(date)} />
           </div>
-
+          {<button onClick={()=> swap_dates_2022_2026()}>2022 ... 2026</button>}
 
           {/* Single peak and estimate yearly gaiin bubble override gain */}
           <hr style={{ border: '3px solid #000000'}}/> 
@@ -440,11 +457,11 @@ const Peak2PeakGui = (props) => {
                     {Object.keys(props.gainMap.bubbleLine.y).map((s, s1) =>{
                         return (
                         <tr key={s1}>
-                          <td style={{padding: '2px', margin: '2px'}}>{s1}</td>
-                            <td style={{padding: '2px', margin: '2px', width: '120px'}}>{props.gainMap.bubbleLine.x[s1]}  </td> 
-                            {<td style={{padding: '2px', margin: '2px'}}> {props.gainMap[symbol].y[s1].toFixed(2)}</td>}
-                            {<td style={{padding: '2px', margin: '2px'}}>{props.gainMap.bubbleLine.y[s1].toFixed(2)}</td>}
-                            {<td style = {{padding: '2px', margin: '2px', color: colorHighRatio(props.gainMap[symbol].y[s1] / props.gainMap.bubbleLine.y[s1])}}>
+                          <td style={ROW_SPACING}>{s1}</td>
+                            <td style={ROW_SPACING}>{props.gainMap.bubbleLine.x[s1]}  </td> 
+                            {<td style={ROW_SPACING}> {props.gainMap[symbol].y[s1].toFixed(2)}</td>}
+                            {<td style={ROW_SPACING}>{props.gainMap.bubbleLine.y[s1].toFixed(2)}</td>}
+                            {<td style = {ROW_SPACING}>
                               {(props.gainMap[symbol].y[s1] / props.gainMap.bubbleLine.y[s1]).toFixed(3)}</td>}
                         </tr>
                       )
