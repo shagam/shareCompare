@@ -357,14 +357,15 @@ const Peak2PeakGui = (props) => {
            </div>} */}
 
           <div  style={{display:'flex' }}> 
-            <div style={{ color: 'black'}}  >first_proximity_date:   </div>
+            <div style={{ color: 'black'}}  >start_proximity_date:   </div>
             &nbsp; &nbsp;<DatePicker style={{ margin: '0px'}} dateFormat="yyyy-LLL-dd" selected={startDate} onChange={(date) => setStartDate(date)} /> 
           </div>
       
           <div  style={{display:'flex' }}> 
-            <div style={{ color: 'black'}}  > second_proximity_date:   </div>
+            <div style={{ color: 'black'}}  > end_proximity_date:   </div>
             &nbsp; &nbsp;  <DatePicker style={{ margin: '0px'}} dateFormat="yyyy-LLL-dd" selected={endDate} onChange={(date) => setEndDate(date)} />
           </div>
+
           Bubble anchors: <button onClick={()=> swap_dates_2007_2021()}>2007 ... 2021</button>  &nbsp;
           {<button onClick={()=> swap_dates_2021_2026()}>2021 ... 2026</button>}
 
