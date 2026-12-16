@@ -13,7 +13,7 @@
     <url><loc>https://sharecompare.net/dropsCount</loc></url>
     <url><loc>https://sharecompare.net/monthGain</loc></url>
     <url><loc>https://sharecompare.net/movingAverage</loc></url>
-    <url><loc>https://sharecompare.net/simulateTrade</loc></url>
+ <!-- <url><loc>https://sharecompare.net/simulateTrade</loc></url> -->
     <url><loc>https://sharecompare.net/candleStick</loc></url>
     <url><loc>https://sharecompare.net/priceAlert</loc></url>
     <url><loc>https://sharecompare.net/symSearch</loc></url>
